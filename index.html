@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Album Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📸 Photo Album Manager</h1>
+            <p>Create and organize your photo collections</p>
+        </div>
+
+        <div class="controls">
+            <div class="form-group">
+                <label for="albumName">Album Name</label>
+                <input type="text" id="albumName" placeholder="Enter album name...">
+            </div>
+            <button class="btn" onclick="createAlbum()">Create New Album</button>
+        </div>
+
+        <div id="albumsContainer">
+            <div class="empty-state">
+                <h2>No albums yet</h2>
+                <p>Create your first album to get started!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Album Modal -->
+    <div id="albumModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle">Album Title</h2>
+            <div class="form-group">
+                <label for="photoUpload">Add Photos</label>
+                <input type="file" id="photoUpload" accept="image/*" multiple onchange="addPhotos()">
+            </div>
+            <div id="photosContainer" class="photos-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
